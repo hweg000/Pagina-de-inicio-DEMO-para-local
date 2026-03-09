@@ -1,0 +1,15 @@
+# Casa Blanca Paquetería
+
+> Sitio informativo de Paquetería Casa Blanca en Guadalajara.
+
+## Secciones principales
+
+- Inicio (`/es/`)
+- Sucursales y horarios (`/es/sucursales`)
+- Cotizaciones (`/es/cotizaciones`)
+- Términos y condiciones (`/es/informacion-general`)
+- Aviso de privacidad (`/es/aviso-de-privacidad`)
+
+## Configuración
+
+Los datos generales del sitio (nombre, descripción, contactos y enlaces) se encuentran en `src/site.config.ts`.

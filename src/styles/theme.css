@@ -1,0 +1,25 @@
+/* Light Theme (Default) */
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --muted: #f3ede6;
+  --muted-foreground: #4b3f35;
+  --primary-foreground: #ffffff;
+}
+
+/* Dark Theme */
+.dark {
+  --background: #0f0f0f;
+  --foreground: #f7f4ef;
+  --color-primary: #b9382e;
+  --muted: #1a1a1a;
+  --muted-foreground: #d2c5bb;
+  --primary-foreground: #0f0f0f;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}

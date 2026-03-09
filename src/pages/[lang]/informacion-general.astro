@@ -1,0 +1,277 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import { siteConfig } from "~/site.config";
+import { defaultLang } from "~/i18n/ui";
+export { getStaticPaths } from "~/i18n/paths";
+import {
+  Coins,
+  Package,
+  Clock,
+  Wine,
+  Truck,
+  Banknote,
+  MapPin,
+  FileSearch,
+  FileWarning,
+  Box,
+  UserX,
+  Skull,
+  FileQuestion,
+  ChevronDown,
+} from "lucide-react";
+
+// Agrupar todo el contenido en un solo array para el acordeón
+const accordionItems = [
+  {
+    icon: Coins,
+    title: "¿Cuánto cuesta?",
+    content:
+      "El costo por almacenamiento de paquete es desde $10 pesos por semana y desde $10 pesos por traslado entre sucursales. El costo de almacenamiento comienza desde que el paquete ingresa ya con su guía/folio a nuestras bodegas, el costo de traslado es por evento, cada que se solicita un movimiento de un paquete a sucursal es un costo extra.",
+  },
+  {
+    icon: Package,
+    title: "¿Cómo recojo un paquete?",
+    content:
+      "Para poder recoger un paquete es necesario, indispensable y obligatorio presentar la imagen completa de tu folio, no debe presentar ningún tipo de alteración. No se entregan paquetes si no muestra la imagen completa y sin alteraciones. Solicita a tu vendedor que te proporcione la imagen de tu folio en perfectas condiciones ya que no será posible entregarte si no presentas este comprobante digitalizado.",
+  },
+  {
+    icon: MapPin,
+    title: "¿Dónde lo puedo recoger?",
+    content:
+      "Pueden pasar de Lunes a Viernes de 11-8 y de Sábados de 10-4 pm, nuestro domicilio es Pedro Moreno 776 int. B, Col. Centro, frente al Parque Rojo, a un lado de las nieves del Chavo, o en alguna de nuestras sucursales.",
+  },
+  {
+    icon: FileSearch,
+    title: "¿Cuánto cuesta si pierdo mi folio?",
+    content:
+      "Si se te perdió un folio la búsqueda es de $25 pesos y tardamos 2 días en mandarte nuevamente el folio. Es requisito indispensable contar con toda la información exacta de búsqueda.",
+  },
+  {
+    icon: Clock,
+    title: "¿Cuánto tiempo guardan mi paquete?",
+    content:
+      "Puede permanecer hasta 8 semanas en sucursal, después de esa fecha se almacena en 40 semanas más, cada semana genera un costo adicional y puedes solicitar la revisión, cotización y devolución de tu paquete dentro del tiempo estipulado. A partir de las semanas de almacenamiento no nos hacemos responsables de tu(s) paquetes. El costo adicional es el marcado en el costo de almacenaje.",
+  },
+  {
+    icon: FileWarning,
+    title: "¿Y si no tengo mi folio para recoger mi paquete?",
+    content:
+      "Sin la imagen del recibo no se entregan paquetes, es el único método para la entrega.",
+  },
+  {
+    icon: Box,
+    title: "¿Cómo tengo que llevar mi paquete?",
+    content:
+      "El paquete tiene que estar cerrado, rotulado con la información de quien deja y quien recogerá, el tamaño máximo de paquete que recibimos es de 50 x 50 x 50cm. No almacenamos comida ni productos perecederos.",
+  },
+  {
+    icon: UserX,
+    title:
+      "¿Puedo recuperar mi folio si mi vendedora o quien dejó el paquete ya no me contesta?",
+    content:
+      "Si una vez transcurrida la semana #9, podemos realizar una búsqueda con la siguiente información: quién deja, quién recoge paquete, fecha que dejó paquete y contenido. De no coincidir algún dato no será posible ubicar si dejaron o no algún paquete. Requisito necesario identificación oficial.",
+  },
+  {
+    icon: Wine,
+    title: "¿Tu paquete es frágil?",
+    content:
+      "Si el contenido es vidrio, cerámica, madera, maquillaje, yeso, barro, porcelana, contenidos líquidos o cualquier otro que pueda sufrir riesgo de dañarse y/o dañar otros paquetes, es indispensable traerlo con papel burbuja, en caja y marcado como frágil para designarle un anaquel especial. Paquetería Casa Blanca no se hace responsable de cualquier daño sufrido si no se presenta el paquete como anteriormente se especifica. Aun con el empaque se tendrá que firmar una hoja responsiva liberando a Casa Blanca de cualquier daño que sufra tu paquete.",
+  },
+  {
+    icon: Truck,
+    title: "Traslados entre sucursales",
+    content:
+      "Costo por traslado desde $10 pesos por paquete. Todos los traslados solicitados ya sea en ventanilla o vía WhatsApp llegan a la sucursal solicitada al día siguiente hábil después de las 2 pm. Los traslados puedes solicitarlo vía WhatsApp o directamente en la sucursal donde deposites tu paquete. El costo de traslado es por cada vez que se solicita traslado o re-traslado. Una vez depositado el paquete en cualquier sucursal para su traslado no será posible redirigirlo o cancelarlo: por motivos de logística se tendrá que esperar al día siguiente hábil a que llegue a sucursal destino para solicitar algún cambio, devolución o cancelación. Contacto de traslados: vía WhatsApp 33 14 48 63 20.",
+  },
+  {
+    icon: Skull,
+    title: "En caso de muerte",
+    htmlContent: `
+      <p class="mb-3">Podrán reclamar paquetes familiares en línea directa de la persona finada presentando la siguiente documentación:</p>
+      <ul class="list-disc list-inside space-y-1 ml-2">
+          <li>Acta de defunción de la persona finada.</li>
+          <li>Identificación oficial de la persona finada.</li>
+          <li>Identificación oficial de la persona que reclama el paquete.</li>
+      </ul>
+      <p class="mt-3">La falta de alguno de los documentos antes solicitados no permitirá la entrega de ningún paquete.</p>
+    `,
+  },
+  {
+    icon: Banknote,
+    title: "Servicio de cobro de mercancía",
+    htmlContent: `
+        <p class="mb-3">
+          Para utilizar nuestro servicio de cobro totalmente gratis solo tienes
+          que mencionarlo en mostrador al momento de dejar los paquetes de tus
+          clientes o al realizar una compra con tu vendedor. El monto a cobrar máximo es
+          de $1000 y solo se aceptan pagos en efectivo.
+        </p>
+        <p class="mb-2 font-medium">Condiciones para cobrar tu efectivo:</p>
+        <ul class="list-disc list-inside space-y-1 ml-2">
+          <li>Cobrarlo en la línea de WhatsApp 33 38 15 04 98.</li>
+          <li>Después de dos días hábiles de haberlo recogido el comprador.</li>
+          <li>Únicamente puedes cobrar tu dinero con el folio azul en físico.</li>
+          <li>Si extraviaste el folio azul la búsqueda tiene un costo de $25.</li>
+        </ul>
+    `,
+  },
+  {
+    icon: FileQuestion,
+    title: "Si perdí mi folio de cobro",
+    htmlContent: `
+        <p>
+          Necesitas enviar un correo con la imagen de la INE, la foto del folio y comprobante de domicilio
+          para la autorización. En cuanto lo envíes por favor avísanos para autorizar el
+          pago lo más pronto posible. Correo: <a class="text-primary hover:underline" href="mailto:cbpaqueteria@gmail.com">cbpaqueteria@gmail.com</a>.
+        </p>
+    `,
+  },
+];
+---
+
+<Layout
+  title="Términos y condiciones | Casa Blanca Paquetería"
+  description={siteConfig.description}
+>
+  <style>
+    /* Subtle texture background effect */
+    .bg-texture {
+      background-image: url("/terminos-bg.png");
+      background-size: contain;
+      background-repeat: repeat;
+      background-position: top center;
+    }
+
+    .accordion-group details {
+      transition: all 0.3s ease;
+    }
+
+    .accordion-group details[open] summary ~ div {
+      animation: sweep 0.3s ease-in-out;
+    }
+
+    @keyframes sweep {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .accordion-item:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+
+  <div class="bg-texture min-h-screen relative overflow-hidden px-4 py-32">
+    <!-- Decorative Arrows -->
+    <!-- Arrow pointing to title -->
+    <svg
+      class="absolute hidden md:block w-48 h-48 top-32 left-[10%] opacity-50 text-gray-400 pointer-events-none"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 200 200"
+    >
+      <path
+        d="M20,20 Q100,20 120,80 T160,140"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M150,130 L160,140 L145,145"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <!-- Arrow pointing to accordions -->
+    <svg
+      class="absolute hidden md:block w-64 h-64 top-28 right-[5%] opacity-50 text-gray-400 pointer-events-none"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 300 300"
+    >
+      <path
+        d="M280,20 C200,50 250,150 150,150 Q100,150 80,180"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M90,170 L80,180 L95,185"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <!-- Bottom loop arrow -->
+    <svg
+      class="absolute hidden md:block w-56 h-56 bottom-10 left-[5%] opacity-50 text-gray-400 pointer-events-none"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 200 200"
+    >
+      <path
+        d="M20,180 Q60,180 80,120 T140,80"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M130,75 L140,80 L135,90"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <!-- Title Section -->
+      <div class="text-center mb-12">
+        <h1
+          class="text-4xl md:text-5xl font-display font-bold mb-4 tracking-tight text-foreground"
+        >
+          Términos y condiciones
+        </h1>
+        <p class="text-muted-foreground text-lg mb-4 font-light">
+          Información general para el manejo, resguardo y entrega de paquetes.
+        </p>
+        <p
+          class="text-xs font-bold text-foreground/80 bg-foreground/5 inline-block px-3 py-1 rounded-full"
+        >
+          *No nos hacemos responsable por paquetes con valor mayor a $300 MXN.
+        </p>
+      </div>
+
+      <!-- Accordion List -->
+      <div class="space-y-4 accordion-group">
+        {
+          accordionItems.map((item) => (
+            <details class="accordion-item bg-background rounded-xl shadow-sm border border-foreground/10 group bg-white/80 backdrop-blur-sm transition-all duration-200">
+              <summary class="flex items-center justify-between p-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-lg flex items-center justify-center text-foreground/80 bg-foreground/5 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                  <span class="font-medium text-lg text-foreground">
+                    {item.title}
+                  </span>
+                </div>
+                <div class="text-muted-foreground/50 transition-transform duration-300 group-open:rotate-180">
+                  <ChevronDown className="w-5 h-5" />
+                </div>
+              </summary>
+              <div class="px-5 pb-5 pl-[5.5rem] text-muted-foreground/90 leading-relaxed text-sm">
+                {item.htmlContent ? (
+                  <div set:html={item.htmlContent} />
+                ) : (
+                  <p>{item.content}</p>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Layout>

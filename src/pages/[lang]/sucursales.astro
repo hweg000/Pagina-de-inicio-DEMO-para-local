@@ -1,0 +1,354 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Section from '~/components/layout/Section.astro';
+import { siteConfig } from '~/site.config';
+export { getStaticPaths } from '~/i18n/paths';
+
+const branches = [
+  {
+    name: 'Matriz Juárez',
+    address: 'Pedro Moreno 776 int. B, Colonia Centro. Frente al Parque Rojo.',
+    hours: {
+      'Lun - Vie': '11:00 - 20:00',
+      'Sábado': '10:00 - 17:00',
+      'Domingo': '11:00 - 15:00',
+    },
+    coords: { lat: 20.6758198, lng: -103.355413 },
+    mapLink: 'https://www.google.com.mx/maps/place/Casablanca+Paqueter%C3%ADa/@20.6756988,-103.3553697,17z/data=!4m6!3m5!1s0x8428b1fcdb0e0a7b:0xecb4936fa9aa1fe9!8m2!3d20.6758198!4d-103.355413!16s%2Fg%2F11g8_0ftb8?hl=es&entry=ttu',
+  },
+  {
+    name: 'Periférico Norte',
+    address: 'A espaldas de la estación Periférico Norte, Lateral Prol. Federalismo #651 B, casi esquina Periférico Norte.',
+    hours: {
+      'Lun - Vie': '11:00 - 20:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.7320627, lng: -103.3520324 },
+    mapLink: 'https://www.google.com/maps/place/PAQUETERIA+CASABLANCA/@20.7326357,-103.3521647,19.22z/data=!4m5!3m4!1s0x0:0x738b18287ae1c18b!8m2!3d20.7320627!4d-103.3520324?shorturl=1',
+  },
+  {
+    name: 'Sur',
+    address: 'Av. Cristóbal Colón 6030, Local 6, Santa María Tequepexpan. A un lado del INE y Pastelerías Marisa.',
+    hours: {
+      'Lun - Vie': '11:00 - 19:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.6197, lng: -103.3128 },
+  },
+  {
+    name: 'Oblatos',
+    address: 'Avenida Artesanos 1135 L1, Circunvalación Oblatos (entre Hacienda Zenzontla y Hacienda Totolimixpa).',
+    hours: {
+      'Lun - Vie': '11:00 - 19:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.6924, lng: -103.2845 },
+  },
+  {
+    name: 'Tetlán',
+    address: 'Gigantes #4373 (frente a escaleras de la estación Tetlán del Tren Ligero).',
+    hours: {
+      'Lun - Vie': '11:00 - 18:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.6445, lng: -103.3189 },
+  },
+  {
+    name: 'Tonalá',
+    address: 'Calle Nicolás Bravo #40 D, Tonalá Centro (entre Emiliano Zapata y Benito Juárez).',
+    hours: {
+      'Lun - Vie': '11:00 - 18:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.6237, lng: -103.2404 },
+  },
+  {
+    name: 'Aviación',
+    address: 'Av. Base Aérea #980, Col. Nuevo México, Zapopán, Jalisco. Entre Priv. Juan Martín y Priv. Atotonilco.',
+    hours: {
+      'Lun - Vie': '11:00 - 19:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.6789, lng: -103.3912 },
+  },
+  {
+    name: 'Tlaquepaque Centro',
+    address: 'Carrillo Puerto #60, entre calle Constitución y calle Morelos. Tlaquepaque Centro.',
+    hours: {
+      'Lun - Vie': '11:00 - 18:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.6407, lng: -103.3134 },
+  },
+  {
+    name: 'Tlajomulco',
+    address: 'Centro Comercial San Sebastián #1915-1 Local F2, arriba de tienda Coppel, frente a la Clínica 180 del IMSS.',
+    hours: {
+      'Lun - Vie': '11:00 - 18:00',
+      'Sábado': '11:00 - 17:00',
+      'Domingo': 'CERRADO',
+    },
+    coords: { lat: 20.4734, lng: -103.4461 },
+  },
+];
+
+let mapIndex = 0;
+const branchCards = branches.map((branch) => {
+  const searchLink = branch.mapLink ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}`;
+  const mapOrder = branch.coords ? mapIndex++ : null;
+  return { ...branch, searchLink, mapOrder };
+});
+
+const mapBranches = branchCards.filter((branch) => branch.coords);
+const mapCenter = mapBranches[0]?.coords ?? { lat: 20.6758198, lng: -103.355413 };
+---
+
+<Layout
+  title="Sucursales en Guadalajara | 9 Ubicaciones | Casa Blanca Paquetería"
+  description="Encuentra nuestras 9 sucursales en Guadalajara: Centro, Periférico Norte, Sur, Oblatos, Tetlán, Tonalá, Aviación, Tlaquepaque y Tlajomulco. Horarios y ubicaciones."
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
+  />
+  <script
+    slot="head"
+    src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"
+    defer
+  ></script>
+  <Section class="pt-20 pb-0">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-6">
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-3xl md:text-4xl font-display font-semibold text-foreground mb-2">
+          Sucursales
+        </h1>
+        <p class="text-sm text-muted-foreground/90">
+          Consulta la ubicación y horario de atención de cada sucursal
+        </p>
+      </div>
+
+      <!-- Main Layout: Sidebar + Map -->
+      <div class="grid lg:grid-cols-[400px_1fr] gap-4 h-[calc(100vh-200px)] min-h-[600px]">
+        
+        <!-- Left Sidebar - Branch Cards -->
+        <div class="overflow-y-auto space-y-3 pr-2 lg:h-full">
+          {branchCards.map((branch) => (
+            <article 
+              class="rounded-2xl border border-foreground/10 bg-background/95 p-4 shadow-md hover:shadow-lg transition-all cursor-pointer hover:border-primary/30"
+              data-map-focus="true"
+              data-map-index={branch.mapOrder}
+              data-map-lat={branch.coords?.lat}
+              data-map-lng={branch.coords?.lng}
+            >
+              <div class="flex gap-3">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                  <div class="h-16 w-16 rounded-xl border border-foreground/10 bg-white shadow-sm flex items-center justify-center overflow-hidden">
+                    <img
+                      src={siteConfig.logo.src}
+                      alt={siteConfig.logo.alt}
+                      class="h-10 w-auto"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+
+                <!-- Content -->
+                <div class="flex-1 min-w-0">
+                  <h2 class="text-base font-bold text-foreground mb-2">{branch.name}</h2>
+                  
+                  <!-- Address -->
+                  <div class="flex items-start gap-1.5 mb-2">
+                    <svg class="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 10a3 3 0 110-6 3 3 0 010 6z" />
+                    </svg>
+                    <p class="text-xs text-muted-foreground/90 leading-tight">{branch.address}</p>
+                  </div>
+
+                  <!-- Hours -->
+                  <div class="flex items-start gap-1.5 mb-3">
+                    <svg class="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 1.75A10.25 10.25 0 1022.25 12 10.262 10.262 0 0012 1.75zm0 18.5A8.25 8.25 0 1120.25 12 8.259 8.259 0 0112 20.25z" />
+                      <path d="M12.75 6.5a.75.75 0 00-1.5 0v6.05c0 .2.08.39.22.53l3.5 3.5a.75.75 0 001.06-1.06l-3.28-3.28z" />
+                    </svg>
+                    <div class="text-xs text-muted-foreground/90 space-y-0.5">
+                      {Object.entries(branch.hours).map(([day, time]) => (
+                        <p class="leading-tight">
+                          <span class="text-foreground font-semibold">{day}:</span> {time}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <!-- Buttons -->
+                  <div class="flex gap-2">
+                    {branch.coords ? (
+                      <button
+                        type="button"
+                        class="flex-1 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold tracking-wide hover:bg-primary/90 transition-colors"
+                        data-map-focus="true"
+                        data-map-index={branch.mapOrder}
+                        data-map-lat={branch.coords.lat}
+                        data-map-lng={branch.coords.lng}
+                      >
+                        VER EN MAPA
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        class="flex-1 px-3 py-1.5 rounded-lg bg-foreground/10 text-foreground/60 text-xs font-bold tracking-wide cursor-not-allowed"
+                        disabled
+                      >
+                        VER EN MAPA
+                      </button>
+                    )}
+                    <a
+                      class="flex-1 px-3 py-1.5 rounded-lg border border-foreground/20 text-foreground text-xs font-bold tracking-wide hover:bg-foreground/5 transition-colors text-center"
+                      href={branch.searchLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GOOGLE MAPS
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Right Side - Map -->
+        <div class="rounded-2xl border border-foreground/10 bg-background/80 shadow-xl overflow-hidden lg:h-full">
+          <div id="branches-map" class="w-full h-full min-h-[400px]" style="min-height: 500px;"></div>
+          <noscript>
+            <iframe
+              title="Mapa de sucursales Casa Blanca Paquetería"
+              src="https://www.google.com/maps?q=Guadalajara+Jalisco&output=embed"
+              class="w-full h-full"
+              loading="lazy"
+            ></iframe>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<script define:vars={{ branches: mapBranches, defaultCenter: mapCenter }}>
+  (() => {
+    const mapEl = document.getElementById('branches-map');
+    if (!mapEl) {
+      console.error('Map container not found');
+      return;
+    }
+
+    const initMap = () => {
+      // Verificar que Mapbox GL JS esté cargado
+      if (typeof mapboxgl === 'undefined') {
+        console.log('Mapbox GL JS not loaded yet, retrying...');
+        setTimeout(initMap, 100);
+        return;
+      }
+
+      try {
+        // Configurar Mapbox access token
+        mapboxgl.accessToken = 'pk.eyJ1IjoiYWNhc2lsbGFzNzY2IiwiYSI6ImNsdW12cTZyMjB4NnMya213MDdseXp6ZGgifQ.t7-l1lQfd8mgHILM5YrdNw';
+
+        const start = defaultCenter && defaultCenter.lat 
+          ? [defaultCenter.lng, defaultCenter.lat] 
+          : [-103.355413, 20.6758198];
+
+        console.log('Initializing map with center:', start);
+
+        const map = new mapboxgl.Map({
+          container: 'branches-map',
+          style: 'mapbox://styles/mapbox/streets-v12',
+          center: start,
+          zoom: 11
+        });
+
+        // Agregar controles de navegación
+        map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+
+        const markers = [];
+
+        map.on('load', () => {
+          console.log('Map loaded successfully');
+
+          if (branches.length) {
+            branches.forEach((branch) => {
+              const coords = [branch.coords.lng, branch.coords.lat];
+              
+              // Crear popup
+              const popup = new mapboxgl.Popup({ offset: 25 })
+                .setHTML(`<strong>${branch.name}</strong><br><span style="font-size: 12px;">${branch.address}</span>`);
+
+              // Crear marker
+              const marker = new mapboxgl.Marker({ color: '#1a1a1a' })
+                .setLngLat(coords)
+                .setPopup(popup)
+                .addTo(map);
+
+              markers.push(marker);
+            });
+
+            // Ajustar el mapa para mostrar todos los markers
+            if (branches.length > 1) {
+              const bounds = new mapboxgl.LngLatBounds();
+              branches.forEach((branch) => {
+                bounds.extend([branch.coords.lng, branch.coords.lat]);
+              });
+              map.fitBounds(bounds, { padding: 50 });
+            }
+          }
+
+          // Event listeners para los botones "Ver en mapa"
+          document.querySelectorAll('[data-map-focus="true"]').forEach((button) => {
+            button.addEventListener('click', () => {
+              const lat = parseFloat(button.getAttribute('data-map-lat') || '');
+              const lng = parseFloat(button.getAttribute('data-map-lng') || '');
+              const index = parseInt(button.getAttribute('data-map-index') || '', 10);
+
+              if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+              // Animar hacia la ubicación
+              map.flyTo({
+                center: [lng, lat],
+                zoom: 15,
+                essential: true
+              });
+
+              // Abrir popup del marker correspondiente
+              if (!Number.isNaN(index) && markers[index]) {
+                markers[index].togglePopup();
+              }
+            });
+          });
+        });
+
+        map.on('error', (e) => {
+          console.error('Mapbox error:', e);
+        });
+
+      } catch (error) {
+        console.error('Error initializing map:', error);
+      }
+    };
+
+    // Iniciar cuando el DOM esté listo
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMap);
+    } else {
+      initMap();
+    }
+  })();
+</script>

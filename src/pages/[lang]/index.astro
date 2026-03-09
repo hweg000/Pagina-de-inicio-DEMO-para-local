@@ -1,0 +1,831 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import Section from "~/components/layout/Section.astro";
+import { ACTION_LINKS, siteConfig } from "~/site.config";
+import { defaultLang } from "~/i18n/ui";
+export { getStaticPaths } from "~/i18n/paths";
+
+const lang = Astro.params.lang || defaultLang;
+const localePrefix = `/${lang}`;
+const socialLinks = [
+  { label: "Facebook", href: ACTION_LINKS.social?.facebook },
+  { label: "Instagram", href: ACTION_LINKS.social?.instagram },
+  { label: "TikTok", href: ACTION_LINKS.social?.tiktok },
+].filter((link) => Boolean(link.href));
+---
+
+<Layout
+  title="Paquetería en Guadalajara | Envíos y Almacenamiento | Casa Blanca"
+  description="Servicio de paquetería en Guadalajara con 9 sucursales. Almacenamiento desde $10/semana y traslados entre sucursales. Atención 7 días a la semana en toda la ZMG."
+>
+  <Section class="pt-24 pb-20 relative overflow-hidden bg-white" data-hero>
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="hero-layer hero-halo" data-parallax="0.12"></div>
+      <div class="hero-layer hero-halo hero-halo--accent" data-parallax="0.2">
+      </div>
+      <div class="hero-layer hero-stripe" data-parallax="-0.08"></div>
+      <div class="hero-layer hero-grid" data-parallax="0.05"></div>
+      <div
+        class="hero-layer hero-route hidden md:block"
+        data-parallax="0.1"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 1200 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M40 280C140 210 220 200 340 240C460 280 520 320 640 290C760 260 820 180 930 170C1040 160 1120 210 1160 240"
+            stroke="#1a1a1a"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-dasharray="10 12"
+            opacity="0.6"></path>
+          <circle cx="340" cy="240" r="10" fill="#1a1a1a" opacity="0.35"
+          ></circle>
+          <circle cx="930" cy="170" r="12" fill="#1a1a1a" opacity="0.3"
+          ></circle>
+        </svg>
+      </div>
+    </div>
+
+    <div
+      class="relative z-10 max-w-7xl mx-auto px-6 grid gap-14 lg:grid-cols-[1.1fr_0.9fr] items-center"
+    >
+      <div class="space-y-8">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-foreground/15 bg-background/80 text-sm font-medium text-foreground/80 hero-reveal"
+          style="--delay: 0s;"
+        >
+          Guadalajara, Jalisco
+        </div>
+        <div class="space-y-4 hero-reveal" style="--delay: 0.05s;">
+          <p
+            class="text-xs uppercase tracking-[0.3em] text-muted-foreground/80"
+          >
+            Paquetería urbana
+          </p>
+          <h1
+            class="text-4xl md:text-6xl font-display font-semibold tracking-tight text-foreground animate-title animate-title-scroll"
+          >
+            Somos Paquetería Casa Blanca
+          </h1>
+          <p class="text-lg text-muted-foreground/90 leading-relaxed max-w-xl">
+            Nos encargamos de que tus envíos lleguen en tiempo y forma. Tú
+            relájate y confía en nosotros. La manera en la que operamos es muy
+            sencilla, pon atención a continuación te explicamos cómo.
+          </p>
+        </div>
+        <div
+          class="flex flex-col sm:flex-row gap-4 hero-reveal"
+          style="--delay: 0.1s;"
+        >
+          <a
+            href={ACTION_LINKS.primary.href}
+            class="px-6 py-3 rounded-full bg-primary text-white font-semibold shadow-lg shadow-primary/25 hover:translate-y-[-1px] transition-transform"
+          >
+            {ACTION_LINKS.primary.label}
+          </a>
+          <a
+            href={`${localePrefix}/sucursales`}
+            class="px-6 py-3 rounded-full border border-foreground/25 text-foreground font-semibold hover:bg-foreground/5 transition-colors"
+          >
+            Ver sucursales
+          </a>
+        </div>
+        <div
+          class="grid gap-6 sm:grid-cols-2 hero-reveal"
+          style="--delay: 0.15s;"
+        >
+          <div
+            class="rounded-3xl border border-foreground/5 bg-white/50 backdrop-blur-sm p-5 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          >
+            <p
+              class="text-xs uppercase tracking-[0.2em] text-muted-foreground/80 mb-2"
+            >
+              Almacenamiento
+            </p>
+            <p class="text-xl font-semibold text-foreground">
+              Desde $10 <span class="text-sm text-muted-foreground font-normal"
+                >/ semana</span
+              >
+            </p>
+          </div>
+          <div
+            class="rounded-3xl border border-foreground/5 bg-white/50 backdrop-blur-sm p-5 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          >
+            <p
+              class="text-xs uppercase tracking-[0.2em] text-muted-foreground/80 mb-2"
+            >
+              Traslados
+            </p>
+            <p class="text-xl font-semibold text-foreground">
+              Desde $10 <span class="text-sm text-muted-foreground font-normal"
+                >/ paquete</span
+              >
+            </p>
+          </div>
+        </div>
+        {
+          socialLinks.length > 0 && (
+            <div
+              class="flex flex-wrap gap-6 text-sm text-muted-foreground/90 hero-reveal reveal-hidden delay-300"
+              style="--delay: 0.2s;"
+            >
+              {socialLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <div
+        class="relative hero-reveal hero-parallax reveal-hidden delay-400"
+        style="--delay: 0.12s;"
+        data-parallax="0.06"
+      >
+        <div
+          class="absolute -top-6 -left-6 bg-background/85 backdrop-blur-md border border-foreground/10 px-6 py-3 rounded-2xl shadow-xl text-sm text-foreground/80 z-20 transition-transform hover:scale-105 duration-300"
+        >
+          Traslado al día siguiente hábil
+        </div>
+        <div
+          class="absolute -bottom-6 right-6 bg-primary text-white px-6 py-3 rounded-2xl shadow-xl shadow-primary/25 text-sm z-20 transition-transform hover:scale-105 duration-300"
+        >
+          Atención en sucursal
+        </div>
+        <div
+          class="absolute inset-0 -z-10 rounded-[40px] bg-primary/20 blur-3xl transform rotate-3 scale-105"
+        >
+        </div>
+        <div
+          class="rounded-[40px] border border-foreground/10 bg-background/50 backdrop-blur-xl p-2 shadow-2xl ring-1 ring-white/20"
+        >
+          <video
+            class="w-full rounded-[32px] object-cover shadow-inner"
+            src="https://video.wixstatic.com/video/7ec820_c9e23f46eb284879bef68d82606b3db3/720p/mp4/file.mp4"
+            autoplay
+            muted
+            loop
+            playsinline></video>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    id="como-funcionamos"
+    class="py-32 bg-muted relative overflow-hidden"
+  >
+    <!-- Texture Background -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background-image: url('/imagen_cajas.png'); background-size: 100% auto; background-repeat: no-repeat; background-position: center; opacity: 1;"
+    >
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+        <p
+          class="text-sm uppercase tracking-[0.2em] text-muted-foreground/80 font-medium"
+        >
+          Acortamos tus distancias
+        </p>
+        <h2
+          class="text-4xl md:text-5xl font-display font-semibold text-foreground"
+        >
+          Cómo funcionamos
+        </h2>
+        <p
+          class="text-lg text-muted-foreground/90 leading-relaxed max-w-xl mx-auto"
+        >
+          Preguntas clave para dejar tu paquete con total confianza.
+        </p>
+        <a
+          href={`${localePrefix}/informacion-general`}
+          class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:translate-x-1 transition-transform pt-2"
+        >
+          Ver términos y condiciones
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg
+          >
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 md:gap-12 mt-16 px-4">
+        <!-- Card 1 -->
+        <div
+          class="relative bg-white rounded-3xl p-8 pt-16 border border-foreground/5 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group text-center mt-8"
+        >
+          <div
+            class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 bg-white rounded-full border border-foreground/5 flex items-center justify-center text-primary shadow-lg group-hover:scale-110 transition-transform duration-300"
+          >
+            <svg
+              class="w-10 h-10"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-4">
+            ¿Cuánto cuesta?
+          </h3>
+          <p class="text-muted-foreground/90 leading-relaxed text-sm">
+            El costo por almacenamiento de paquete es desde <strong
+              class="text-primary">$10 pesos</strong
+            > por semana y desde <strong class="text-primary">$10 pesos</strong> por
+            traslado entre sucursales.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="relative bg-white rounded-3xl p-8 pt-16 border border-foreground/5 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group text-center mt-8"
+        >
+          <div
+            class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 bg-white rounded-full border border-foreground/5 flex items-center justify-center text-primary shadow-lg group-hover:scale-110 transition-transform duration-300"
+          >
+            <svg
+              class="w-10 h-10"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-4">
+            ¿Cómo recojo un paquete?
+          </h3>
+          <p class="text-muted-foreground/90 leading-relaxed text-sm">
+            Es necesario presentar la <strong class="text-primary"
+              >imagen completa de tu folio</strong
+            >. Solicita a tu vendedor la imagen en perfectas condiciones.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="relative bg-white rounded-3xl p-8 pt-16 border border-foreground/5 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group text-center mt-8"
+        >
+          <div
+            class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 bg-white rounded-full border border-foreground/5 flex items-center justify-center text-primary shadow-lg group-hover:scale-110 transition-transform duration-300"
+          >
+            <svg
+              class="w-10 h-10"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-4">
+            ¿Cómo llevar mi paquete?
+          </h3>
+          <p class="text-muted-foreground/90 leading-relaxed text-sm">
+            Cerrado, rotulado y máximo 50x50x50cm. <br />
+            <span class="text-primary font-medium mt-1 block"
+              >No almacenamos comida ni perecederos.</span
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    id="sucursal"
+    class="py-24 bg-zinc-950 text-white relative overflow-hidden"
+  >
+    <!-- Background Glow -->
+    <div
+      class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] pointer-events-none opacity-50"
+    >
+    </div>
+
+    <div
+      class="max-w-6xl mx-auto px-6 grid gap-16 lg:grid-cols-2 items-start relative z-10"
+    >
+      <!-- Columna Izquierda: Sucursal Matriz -->
+      <div class="space-y-8">
+        <div>
+          <p
+            class="text-sm font-bold tracking-widest text-zinc-400 uppercase mb-2"
+          >
+            Ubicación Principal
+          </p>
+          <h2
+            class="text-4xl md:text-5xl font-display font-bold text-white mb-6"
+          >
+            Sucursal Matriz
+          </h2>
+          <p class="text-xl text-zinc-300 leading-relaxed max-w-md">
+            Pedro Moreno 776 int. B, Colonia Centro.<br />
+            <span class="text-white font-medium">Frente al Parque Rojo.</span>
+          </p>
+        </div>
+
+        <div class="space-y-4 border-l-2 border-primary/30 pl-6">
+          <div>
+            <p
+              class="text-zinc-400 text-sm font-medium uppercase tracking-wide mb-1"
+            >
+              Lunes - Viernes
+            </p>
+            <p class="text-2xl font-bold text-white">11:00 - 20:00</p>
+          </div>
+          <div>
+            <p
+              class="text-zinc-400 text-sm font-medium uppercase tracking-wide mb-1"
+            >
+              Sábado
+            </p>
+            <p class="text-2xl font-bold text-white">10:00 - 17:00</p>
+          </div>
+          <div>
+            <p
+              class="text-zinc-400 text-sm font-medium uppercase tracking-wide mb-1"
+            >
+              Domingo
+            </p>
+            <p class="text-2xl font-bold text-white">11:00 - 15:00</p>
+          </div>
+        </div>
+
+        <a
+          href={`${localePrefix}/sucursales`}
+          class="inline-flex items-center gap-2 text-white font-bold hover:text-black transition-colors text-lg group bg-white/10 px-6 py-3 rounded-full hover:bg-white"
+        >
+          Ver todas las sucursales
+          <svg
+            class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            ><path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg
+          >
+        </a>
+      </div>
+
+      <!-- Columna Derecha: Panel de Traslados -->
+      <div
+        class="bg-zinc-900/50 backdrop-blur-sm border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden group hover:border-white/20 transition-all duration-500"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        >
+        </div>
+
+        <div class="relative z-10 space-y-10">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2 bg-primary/20 rounded-lg text-primary">
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg
+                >
+              </div>
+              <h3 class="text-2xl font-bold text-white">
+                Horario de traslados
+              </h3>
+            </div>
+            <p class="text-lg text-zinc-300 leading-relaxed">
+              Todos los traslados llegan a la sucursal destino al <strong
+                class="text-white bg-primary/20 px-2 py-1 rounded"
+                >día siguiente hábil después de las 2 pm</strong
+              >.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h4
+                class="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-3"
+              >
+                Recepción en sucursal
+              </h4>
+              <div class="grid gap-4">
+                <div
+                  class="flex justify-between items-center border-b border-white/10 pb-3"
+                >
+                  <span class="text-zinc-300 text-lg">Lun - Vie</span>
+                  <span class="font-bold text-white text-xl"
+                    >11:00 am - 7:00 pm</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center border-b border-white/10 pb-3"
+                >
+                  <span class="text-zinc-300 text-lg">Sábados</span>
+                  <span class="font-bold text-white text-xl"
+                    >11:00 am - 3:00 pm</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4
+                class="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-2"
+              >
+                Contacto de traslados
+              </h4>
+              <a
+                href="https://wa.me/523314486320"
+                target="_blank"
+                class="flex items-center gap-3 text-2xl font-bold text-white hover:text-primary transition-colors"
+              >
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"
+                  ><path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.683-2.031-.967-.272-.297-.471-.445-.495-.495s-.198-.248-.396-.347c-.198-.124-.52-.173-.99-.173-.47 0-1.238.173-1.882.866-.645.694-2.476 2.427-2.476 5.918 0 3.491 2.525 6.93 2.896 7.4.372.495 4.976 7.597 12.054 10.65 4.902 2.115 5.918 1.683 8.094 1.584 2.176-.099 3.466-1.436 3.961-2.822.495-1.386.495-2.574.347-2.822z"
+                  ></path></svg
+                >
+                33 14 48 63 20
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacto" class="py-20 bg-muted relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6">
+      <div
+        class="bg-white rounded-[32px] shadow-2xl overflow-hidden grid lg:grid-cols-2"
+      >
+        <!-- Left Column: Form -->
+        <div
+          class="p-8 md:p-12 lg:p-16 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-gray-100"
+        >
+          <div class="mb-10">
+            <h2
+              class="text-3xl md:text-4xl font-display font-bold text-foreground mb-4"
+            >
+              Contáctanos
+            </h2>
+            <p class="text-muted-foreground/90 text-lg">
+              Resolvemos tus dudas por WhatsApp o correo electrónico, o envíanos
+              un mensaje directo.
+            </p>
+          </div>
+
+          <form action="#" class="space-y-6" method="POST">
+            <div>
+              <label
+                class="block text-sm font-medium text-foreground mb-2"
+                for="name">Nombre</label
+              >
+              <input
+                autocomplete="name"
+                class="block w-full rounded-xl border-gray-200 bg-gray-50 text-foreground shadow-sm focus:border-primary focus:ring-primary py-3 px-4 transition-colors"
+                id="name"
+                name="name"
+                placeholder="Tu nombre completo"
+                type="text"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-sm font-medium text-foreground mb-2"
+                for="email">Correo electrónico</label
+              >
+              <input
+                autocomplete="email"
+                class="block w-full rounded-xl border-gray-200 bg-gray-50 text-foreground shadow-sm focus:border-primary focus:ring-primary py-3 px-4 transition-colors"
+                id="email"
+                name="email"
+                placeholder="ejemplo@correo.com"
+                type="email"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-sm font-medium text-foreground mb-2"
+                for="message">Mensaje</label
+              >
+              <textarea
+                class="block w-full rounded-xl border-gray-200 bg-gray-50 text-foreground shadow-sm focus:border-primary focus:ring-primary py-3 px-4 transition-colors"
+                id="message"
+                name="message"
+                placeholder="¿Cómo podemos ayudarte?"
+                rows="4"></textarea>
+            </div>
+            <div class="pt-4">
+              <button
+                class="w-full flex justify-center py-4 px-6 border border-transparent rounded-xl shadow-lg shadow-primary/20 text-base font-bold text-white bg-primary hover:scale-[1.02] active:scale-95 hover:shadow-xl transition-all duration-300"
+                type="submit"
+              >
+                Enviar Mensaje
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Info & Map -->
+        <div
+          class="p-8 md:p-12 lg:p-16 bg-gray-50 flex flex-col justify-between gap-10"
+        >
+          <div class="space-y-8">
+            <div>
+              <h3
+                class="flex items-center text-xl font-bold text-foreground mb-6 gap-3"
+              >
+                <svg
+                  class="w-6 h-6 text-green-600"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  ><path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.683-2.031-.967-.272-.297-.471-.445-.495-.495s-.198-.248-.396-.347c-.198-.124-.52-.173-.99-.173-.47 0-1.238.173-1.882.866-.645.694-2.476 2.427-2.476 5.918 0 3.491 2.525 6.93 2.896 7.4.372.495 4.976 7.597 12.054 10.65 4.902 2.115 5.918 1.683 8.094 1.584 2.176-.099 3.466-1.436 3.961-2.822.495-1.386.495-2.574.347-2.822z"
+                  ></path></svg
+                >
+                WhatsApp
+              </h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <a
+                  href="https://wa.me/523318948373"
+                  target="_blank"
+                  class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all group"
+                >
+                  <p
+                    class="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1"
+                  >
+                    Cotizaciones
+                  </p>
+                  <p
+                    class="font-semibold text-foreground group-hover:text-primary transition-colors"
+                  >
+                    33 18 94 83 73
+                  </p>
+                </a>
+                <a
+                  href="https://wa.me/523314486320"
+                  target="_blank"
+                  class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all group"
+                >
+                  <p
+                    class="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1"
+                  >
+                    Traslados
+                  </p>
+                  <p
+                    class="font-semibold text-foreground group-hover:text-primary transition-colors"
+                  >
+                    33 14 48 63 20
+                  </p>
+                </a>
+                <a
+                  href="https://wa.me/523338150498"
+                  target="_blank"
+                  class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all group sm:col-span-2"
+                >
+                  <p
+                    class="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1"
+                  >
+                    Cobro de mercancía
+                  </p>
+                  <p
+                    class="font-semibold text-foreground group-hover:text-primary transition-colors"
+                  >
+                    33 38 15 04 98
+                  </p>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3
+                class="flex items-center text-xl font-bold text-foreground mb-4 gap-3"
+              >
+                <svg
+                  class="w-6 h-6 text-gray-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  ><path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path></svg
+                >
+                Correo
+              </h3>
+              <a
+                class="inline-flex items-center text-lg font-medium text-muted-foreground hover:text-primary transition-colors pl-1"
+                href="mailto:cbpaqueteria@gmail.com"
+              >
+                cbpaqueteria@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="relative w-full h-64 rounded-2xl overflow-hidden shadow-lg border border-white/20"
+          >
+            <iframe
+              title="Ubicación C. Pedro Moreno 776"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.9723795642656!2d-103.3551508!3d20.6706034!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b1fa4b041695%3A0x1992080838128399!2sC.%20Pedro%20Moreno%20776%2C%20Zona%20Centro%2C%2044100%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1709400000000!5m2!1sen!2sus"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full grayscale hover:grayscale-0 transition-all duration-500"
+              allowfullscreen></iframe>
+            <div
+              class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm p-3 rounded-xl shadow-md border border-gray-100 hidden sm:block"
+            >
+              <p class="text-xs font-bold text-foreground">
+                C. Pedro Moreno 776
+              </p>
+              <a
+                href="https://maps.app.goo.gl/9Z..."
+                target="_blank"
+                class="text-[10px] text-primary mt-1 hover:underline cursor-pointer block"
+                >Ampliar el mapa</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  [data-hero] .hero-layer {
+    --parallax-shift: 0px;
+    transform: translate3d(0, var(--parallax-shift), 0);
+    will-change: transform;
+  }
+
+  [data-hero] .hero-parallax {
+    --parallax-shift: 0px;
+    transform: translate3d(0, var(--parallax-shift), 0);
+    will-change: transform;
+  }
+
+  [data-hero] .hero-halo {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: -120px;
+    right: -80px;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle at center,
+      rgba(26, 26, 26, 0.15),
+      transparent 70%
+    );
+    filter: blur(4px);
+  }
+
+  [data-hero] .hero-halo--accent {
+    width: 440px;
+    height: 440px;
+    top: 45%;
+    left: -180px;
+    background: radial-gradient(
+      circle at center,
+      rgba(100, 100, 100, 0.12),
+      transparent 70%
+    );
+  }
+
+  [data-hero] .hero-stripe {
+    position: absolute;
+    inset: auto -10% 30% -10%;
+    height: 160px;
+    background: linear-gradient(
+      90deg,
+      rgba(26, 26, 26, 0.08),
+      rgba(255, 255, 255, 0)
+    );
+    transform: translate3d(0, var(--parallax-shift), 0) rotate(-6deg);
+  }
+
+  [data-hero] .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(120deg, rgba(31, 27, 25, 0.08) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(31, 27, 25, 0.05) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      80px 80px;
+    opacity: 0.15;
+    mask-image: radial-gradient(circle at 40% 20%, black, transparent 70%);
+  }
+
+  [data-hero] .hero-route {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 30%;
+    opacity: 0.7;
+  }
+
+  [data-hero] .hero-route svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: heroFade 0.9s ease forwards;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes heroFade {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    [data-hero] .hero-layer {
+      transform: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const hero = document.querySelector("[data-hero]");
+    if (!hero) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const layers = hero.querySelectorAll("[data-parallax]");
+    let ticking = false;
+
+    const update = () => {
+      const rect = hero.getBoundingClientRect();
+      const scroll = Math.min(Math.max(-rect.top, 0), rect.height);
+      layers.forEach((layer) => {
+        const speed = parseFloat(layer.getAttribute("data-parallax") || "0");
+        layer.style.setProperty("--parallax-shift", `${scroll * speed}px`);
+      });
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  })();
+</script>

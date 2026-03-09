@@ -1,0 +1,279 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import Section from "~/components/layout/Section.astro";
+import { siteConfig } from "~/site.config";
+export { getStaticPaths } from "~/i18n/paths";
+import { Phone } from "lucide-react";
+
+const questions = [
+  {
+    question: "¿Cómo puedo obtener una cotización para mi envío?",
+    answer:
+      "Puedes solicitar una cotización directamente en nuestras sucursales o al WhatsApp 33 18 94 83 73.",
+  },
+  {
+    question: "¿Qué información necesito para cotizar un envío?",
+    answer:
+      "Las medidas de tu paquete: largo, ancho, alto y el peso de tu paquete, además de indicar si tu paquete requerirá traslado entre nuestras sucursales.",
+  },
+  {
+    question: "¿Cómo afecta el peso volumétrico a la cotización?",
+    answer:
+      "El peso volumétrico puede influir en la cotización si el tamaño del paquete es mayor que su peso físico, aplicándose la tarifa que resulte mayor.",
+  },
+];
+---
+
+<Layout
+  title="Cotizar Envío en Guadalajara | Precios de Paquetería | Casa Blanca"
+  description="Cotiza tu envío de paquetería en Guadalajara. Precios desde $10 por traslado. Solicita tu cotización por WhatsApp o visita nuestras sucursales."
+>
+  <div class="min-h-screen relative overflow-hidden bg-[#fafafa]">
+    <!-- Decorative Texture (Optional, very subtle) -->
+    <div
+      class="absolute inset-0 opacity-[0.2] pointer-events-none"
+      style="background-image: url('/terminos-bg.png'); background-size: contain;"
+    >
+    </div>
+
+    <!-- Decorative Arrows -->
+    <!-- Top Left Arrow -->
+    <svg
+      class="absolute hidden md:block w-48 h-48 top-20 left-[5%] opacity-40 text-gray-400 pointer-events-none transform rotate-12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 200 200"
+    >
+      <path
+        d="M20,100 Q80,20 150,50"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M140,45 L150,50 L145,60"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <!-- Right Arrow pointing to image -->
+    <svg
+      class="absolute hidden md:block w-56 h-56 top-40 right-[5%] opacity-40 text-gray-400 pointer-events-none transform -rotate-12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 200 200"
+    >
+      <path
+        d="M180,20 Q100,100 40,80"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M50,70 L40,80 L55,85"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <!-- Bottom Left Arrow pointing to button -->
+    <svg
+      class="absolute hidden md:block w-40 h-40 bottom-40 left-[15%] opacity-40 text-gray-400 pointer-events-none"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 200 200"
+    >
+      <path
+        d="M20,150 Q80,150 120,50"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M110,60 L120,50 L125,65"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <!-- Bottom Right Arrow pointing to contact -->
+    <svg
+      class="absolute hidden md:block w-40 h-40 bottom-20 right-[15%] opacity-40 text-gray-400 pointer-events-none transform flip-x"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      viewBox="0 0 200 200"
+    >
+      <path
+        d="M150,20 Q100,100 50,100"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <path
+        d="M60,90 L50,100 L65,105"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+
+    <Section class="pt-28 pb-20 relative z-10">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <!-- Header -->
+        <h1
+          class="text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-foreground mb-4"
+        >
+          Información para la cotización de tu paquete
+        </h1>
+        <p class="text-muted-foreground/90 text-lg mb-12 max-w-2xl mx-auto">
+          Te compartimos lo esencial para calcular el costo de tus envíos.
+        </p>
+
+        <!-- Central Image -->
+        <div
+          class="relative mb-16 mx-auto max-w-lg cursor-pointer group"
+          id="open-modal"
+        >
+          <img
+            src="/cotizaciones.avif"
+            alt="Guía de cotización y política de precios"
+            class="w-full h-auto object-contain drop-shadow-xl rounded-xl transition-all duration-500 transform group-hover:scale-110 group-hover:shadow-2xl"
+          />
+          <div
+            class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          >
+            <span
+              class="bg-black/70 text-white px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
+              >Ver imagen completa</span
+            >
+          </div>
+        </div>
+
+        <!-- Image Modal -->
+        <dialog
+          id="image-modal"
+          class="bg-transparent p-0 m-0 w-full h-full max-w-none max-h-none fixed inset-0 z-50 backdrop:bg-black/90 backdrop:backdrop-blur-sm open:flex items-center justify-center outline-none"
+        >
+          <div
+            class="relative w-full h-full flex items-center justify-center p-4"
+            id="modal-container"
+          >
+            <button
+              id="close-modal"
+              class="absolute top-6 right-6 text-white/80 hover:text-white z-50 p-2 rounded-full bg-black/20 hover:bg-black/40 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><line x1="18" y1="6" x2="6" y2="18"></line><line
+                  x1="6"
+                  y1="6"
+                  x2="18"
+                  y2="18"></line></svg
+              >
+            </button>
+            <img
+              src="/cotizaciones.avif"
+              alt="Guía de cotización"
+              class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl scale-95 opacity-0 transition-all duration-300"
+              id="modal-image"
+            />
+          </div>
+        </dialog>
+
+        <!-- Info Cards Grid -->
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+          {
+            questions.map((item) => (
+              <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 text-left hover:shadow-lg transition-all hover:-translate-y-1">
+                <h2 class="text-lg font-bold text-foreground mb-3 leading-tight">
+                  {item.question}
+                </h2>
+                <p class="text-sm text-muted-foreground leading-relaxed">
+                  {item.answer}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- CTA Section -->
+        <div class="flex flex-col items-center gap-8">
+          <a
+            href="https://wa.me/523318948373"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-10 py-4 rounded-full bg-black text-white text-lg font-bold shadow-xl shadow-black/20 hover:scale-105 hover:shadow-2xl transition-all duration-300"
+          >
+            Cotiza por WhatsApp
+          </a>
+
+          <div class="flex flex-col items-center gap-2 mt-4">
+            <span class="text-lg font-medium text-foreground"
+              >Dudas y Cotizaciones al:</span
+            >
+            <a
+              href="tel:3318948373"
+              class="text-4xl font-display font-bold text-foreground hover:text-primary transition-colors flex items-center gap-3"
+            >
+              33 1894 8373
+            </a>
+            <div class="w-16 h-16 mt-4 opacity-90">
+              <img
+                src="/logo-cb.png"
+                alt="Logo CB"
+                class="w-full h-full object-contain grayscale"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+  </div>
+</Layout>
+
+<script>
+  const openBtn = document.getElementById("open-modal");
+  const modal = document.getElementById("image-modal") as HTMLDialogElement;
+  const modalContainer = document.getElementById("modal-container");
+  const modalImage = document.getElementById("modal-image");
+  const closeBtn = document.getElementById("close-modal");
+
+  if (openBtn && modal && modalImage) {
+    openBtn.addEventListener("click", () => {
+      modal.showModal();
+      document.body.style.overflow = "hidden";
+      // Animate entry
+      requestAnimationFrame(() => {
+        modalImage.classList.remove("scale-95", "opacity-0");
+        modalImage.classList.add("scale-100", "opacity-100");
+      });
+    });
+  }
+
+  function closeModal() {
+    if (modal && modalImage) {
+      modalImage.classList.remove("scale-100", "opacity-100");
+      modalImage.classList.add("scale-95", "opacity-0");
+
+      setTimeout(() => {
+        modal.close();
+        document.body.style.overflow = "";
+      }, 300);
+    }
+  }
+
+  closeBtn?.addEventListener("click", closeModal);
+
+  // Close on backdrop click
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal || e.target === modalContainer) {
+      closeModal();
+    }
+  });
+
+  // Close on Escape
+  modal?.addEventListener("cancel", (e) => {
+    e.preventDefault(); // Prevent default close to handle animation
+    closeModal();
+  });
+</script>

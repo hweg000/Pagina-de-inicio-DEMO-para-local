@@ -1,0 +1,152 @@
+---
+import { siteConfig, FOOTER_LINKS, ACTION_LINKS } from "~/site.config";
+import { defaultLang } from "~/i18n/ui";
+
+const today = new Date();
+const langPrefix = `/${Astro.params.lang || defaultLang}`;
+
+const socialLinks = [
+  { label: "Facebook", href: ACTION_LINKS.social?.facebook },
+  { label: "Instagram", href: ACTION_LINKS.social?.instagram },
+  { label: "TikTok", href: ACTION_LINKS.social?.tiktok },
+].filter((link) => Boolean(link.href));
+---
+
+<footer
+  class="relative mt-auto border-t border-white/10 bg-black text-white py-16 overflow-hidden"
+>
+  <!-- Texture Background (Noise) -->
+  <!-- Texture Background (White Noise) -->
+  <div
+    class="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-plus-lighter"
+    style="background-image: url('data:image/svg+xml,%3C!DOCTYPE svg PUBLIC \'%2D//W3C//DTD SVG 1.1//EN\' \'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\'%3E%3Csvg version=\'1.1\' xmlns=\'http://www.w3.org/2000/svg\' xmlns:xlink=\'http://www.w3.org/1999/xlink\' width=\'100%25\' height=\'100%25\'%3E%3Cdefs%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3CfeColorMatrix type=\'matrix\' values=\'0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0\'/%3E%3C/filter%3E%3C/defs%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\' opacity=\'1\'/%3E%3C/svg%3E');"
+  >
+  </div>
+
+  <!-- Spotlight Gradients -->
+  <div
+    class="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-white/15 via-black/0 to-black/0 pointer-events-none"
+  >
+  </div>
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none"
+  >
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
+      <!-- Brand Section -->
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            src={siteConfig.logo.src}
+            alt={siteConfig.logo.alt}
+            class="h-12 w-auto"
+          />
+          <span
+            class="text-xl font-semibold font-display tracking-tight text-white"
+            >{siteConfig.name}</span
+          >
+        </div>
+        <p class="text-sm text-white/70 max-w-sm leading-relaxed">
+          {siteConfig.description}
+        </p>
+        {
+          socialLinks.length > 0 && (
+            <div class="flex flex-wrap gap-4 text-sm">
+              {socialLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-white/70 hover:text-white transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Contact Section -->
+      <div class="space-y-3 text-sm">
+        <h3 class="font-semibold text-white text-base mb-4">Contacto</h3>
+        <p class="text-white/70 leading-relaxed">
+          {siteConfig.contact.address.full}
+        </p>
+        <p class="text-white/70">
+          Correo: <a
+            class="text-white hover:text-white/80 transition-colors underline decoration-white/30 hover:decoration-white/60"
+            href={`mailto:${siteConfig.contact.email}`}
+            >{siteConfig.contact.email}</a
+          >
+        </p>
+        <div class="space-y-2 text-white/70 pt-2">
+          <p class="font-semibold text-white text-sm">WhatsApp</p>
+          {
+            siteConfig.contact.whatsapp.map((item) => (
+              <p class="flex items-center gap-2">
+                <span class="text-white/50">{item.label}:</span>
+                <a
+                  class="text-white hover:text-white/80 transition-colors"
+                  href={`https://wa.me/52${item.number}`}
+                >
+                  {item.number}
+                </a>
+              </p>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Links Section -->
+      <div class="grid grid-cols-2 gap-8 text-sm">
+        {
+          Object.entries(FOOTER_LINKS).map(([key, section]) => (
+            <div>
+              <h3 class="font-semibold text-white mb-4 text-base">
+                {section.title}
+              </h3>
+              <ul class="space-y-2.5 text-white/70">
+                {section.links.map((link) => (
+                  <li>
+                    <a
+                      href={`${langPrefix}${link.href.startsWith("/") ? "" : "/"}${link.href}`.replace(
+                        /\/$/,
+                        "",
+                      )}
+                      class="hover:text-white transition-colors inline-block hover:translate-x-1 duration-200"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div
+      class="pt-8 border-t border-white/10 text-sm text-white/50 flex flex-col md:flex-row justify-between items-center gap-4"
+    >
+      <p>
+        © {today.getFullYear()}
+        {siteConfig.name}. Todos los derechos reservados.
+      </p>
+      <div class="flex gap-6 text-xs">
+        <a
+          href={`${langPrefix}/terminos-y-condiciones`}
+          class="hover:text-white/70 transition-colors">Términos</a
+        >
+        <a
+          href={`${langPrefix}/aviso-de-privacidad`}
+          class="hover:text-white/70 transition-colors">Privacidad</a
+        >
+      </div>
+    </div>
+  </div>
+</footer>

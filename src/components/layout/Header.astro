@@ -1,0 +1,161 @@
+---
+import MobileMenu from "~/components/islands/MobileMenu";
+import DesktopNav from "~/components/islands/DesktopNav";
+
+import { NAV_LINKS, ACTION_LINKS, siteConfig } from "~/site.config";
+import { defaultLang } from "~/i18n/ui";
+
+const { lang = defaultLang } = Astro.params;
+
+const translateNavLinks = (links: any[], lang: string): any[] => {
+  return links.map((link) => {
+    const shouldLocalize = link.localize !== false;
+    const href = !shouldLocalize
+      ? link.href
+      : `/${lang}${link.href.startsWith("/") ? "" : "/"}${link.href}`.replace(
+          /\/$/,
+          "",
+        ) || `/${lang}`;
+
+    return {
+      ...link,
+      label: link.label,
+      description: link.description,
+      href,
+      children: link.children
+        ? translateNavLinks(link.children, lang)
+        : undefined,
+    };
+  });
+};
+
+const links = translateNavLinks(NAV_LINKS, lang);
+
+const primaryHref = ACTION_LINKS.primary.href.startsWith("/")
+  ? `/${lang}${ACTION_LINKS.primary.href.startsWith("/") ? "" : "/"}${ACTION_LINKS.primary.href}`.replace(
+      /\/$/,
+      "",
+    )
+  : ACTION_LINKS.primary.href;
+---
+
+<header
+  id="main-header"
+  class="w-full fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b bg-black text-white border-white/10"
+  style="--nav-active-color: white;"
+>
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a
+      href={`/${lang}`}
+      class="flex items-center gap-3 text-2xl md:text-3xl font-bold tracking-tight group"
+    >
+      {
+        siteConfig.logo && (
+          <span class="flex items-center justify-center">
+            {/* Logo blanco para header negro (top) */}
+            <img
+              id="logo-white"
+              src="/LOGO-CB-BLANCO-WEB.avif"
+              alt={siteConfig.logo.alt}
+              width="100"
+              height="100"
+              class="h-14 md:h-16 w-auto group-hover:scale-105 transition-all duration-500"
+            />
+            {/* Logo negro para header blanco (scrolled) */}
+            <img
+              id="logo-black"
+              src="/logo-cb.png"
+              alt={siteConfig.logo.alt}
+              width="100"
+              height="100"
+              class="h-14 md:h-16 w-auto group-hover:scale-105 transition-all duration-500 hidden"
+            />
+          </span>
+        )
+      }
+      <span class="md:hidden lg:inline transition-colors duration-500"
+        >{siteConfig.name}</span
+      >
+    </a>
+    <div class="flex-1 flex justify-center mx-4 lg:mx-8">
+      <DesktopNav client:load links={links} currentPath={Astro.url.pathname} />
+    </div>
+
+    {/* Mobile/Flyout Menu */}
+    <div class="flex items-center gap-4 flex-shrink-0">
+      <a
+        href={primaryHref}
+        id="cta-button"
+        class="hidden md:block px-5 py-2.5 text-sm font-medium bg-white text-black rounded-full hover:bg-white/90 transition-all duration-500"
+      >
+        {ACTION_LINKS.primary.label}
+      </a>
+
+      <div class="md:hidden">
+        <MobileMenu
+          client:load
+          links={links}
+          currentPath={Astro.url.pathname}
+          labels={{
+            menu: "Menu",
+            getStarted: ACTION_LINKS.primary.label,
+          }}
+        />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Script para cambiar el header al hacer scroll
+  const header = document.getElementById("main-header");
+  const logoWhite = document.getElementById("logo-white");
+  const logoBlack = document.getElementById("logo-black");
+  const ctaButton = document.getElementById("cta-button");
+
+  let lastScroll = 0;
+
+  function updateHeader() {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > 50) {
+      // Scrolled - Header blanco con logo negro
+      header?.classList.remove("bg-black", "text-white", "border-white/10");
+      header?.classList.add(
+        "bg-white/95",
+        "backdrop-blur-md",
+        "text-foreground",
+        "border-foreground/10",
+        "shadow-sm",
+      );
+
+      logoWhite?.classList.add("hidden");
+      logoBlack?.classList.remove("hidden");
+
+      ctaButton?.classList.remove("bg-white", "text-black");
+      ctaButton?.classList.add("bg-black", "text-white");
+    } else {
+      // Top - Header negro con logo blanco
+      header?.classList.remove(
+        "bg-white/95",
+        "backdrop-blur-md",
+        "text-foreground",
+        "border-foreground/10",
+        "shadow-sm",
+      );
+      header?.classList.add("bg-black", "text-white", "border-white/10");
+
+      logoWhite?.classList.remove("hidden");
+      logoBlack?.classList.add("hidden");
+
+      ctaButton?.classList.remove("bg-black", "text-white");
+      ctaButton?.classList.add("bg-white", "text-black");
+    }
+
+    lastScroll = currentScroll;
+  }
+
+  // Ejecutar al cargar y al hacer scroll
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader(); // Ejecutar inmediatamente
+</script>

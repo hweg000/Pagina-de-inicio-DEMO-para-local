@@ -1,0 +1,301 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import Section from "~/components/layout/Section.astro";
+import { siteConfig } from "~/site.config";
+export { getStaticPaths } from "~/i18n/paths";
+
+const avisoUrl =
+  "https://www.cbpaqueteria.com/_files/ugd/7ec820_b22dbf0f3b1f432da08b02c28da3525e.docx?dn=aviso_de_privacidad_nov_2021.docx";
+---
+
+<Layout
+  title="Aviso de privacidad | Casa Blanca Paquetería"
+  description={siteConfig.description}
+>
+  <style>
+    /* Texture background effect */
+    .bg-privacy-texture {
+      background-image: url("/terminos-bgss.png");
+      background-size: contain;
+      background-repeat: repeat;
+      background-position: top center;
+    }
+  </style>
+
+  <div class="bg-privacy-texture min-h-screen relative overflow-hidden">
+    <Section class="pt-28 pb-8 relative z-10">
+      <div class="max-w-4xl mx-auto px-6">
+        <h1
+          class="text-4xl md:text-5xl font-display font-semibold text-foreground mb-6"
+        >
+          Aviso de Privacidad
+        </h1>
+
+        <!-- Download Button -->
+        <div class="mb-8">
+          <a
+            href={avisoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white font-semibold shadow-lg shadow-primary/25 hover:translate-y-[-1px] transition-transform"
+          >
+            <svg
+              class="w-5 h-5 mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              ></path>
+            </svg>
+            Descargar PDF
+          </a>
+        </div>
+      </div>
+    </Section>
+
+    <Section class="pb-16 relative z-10">
+      <div class="max-w-4xl mx-auto px-6">
+        <div
+          class="rounded-3xl border border-foreground/10 bg-background/80 p-8 md:p-12 shadow-xl backdrop-blur-sm"
+        >
+          <div class="prose prose-lg max-w-none">
+            <!-- Main Content -->
+            <div class="text-foreground/90 leading-relaxed space-y-6">
+              <p class="text-justify">
+                <strong>DISTRIBUCION Y ALMACENAMIENTO CB S.A.S.</strong> (en lo sucesivo,
+                el "Responsable"), con domicilio en <strong
+                  >Pedro Moreno 776 int B, Colonia Centro</strong
+                >, en cumplimiento con la Ley Federal de Protección de Datos
+                Personales en Posesión de Particulares y su Reglamento (en lo
+                sucesivo de manera conjunta, la "Ley"), pone a su disposición el
+                presente Aviso de Privacidad, con la finalidad de que conozca de
+                qué manera se usan, divulgan y almacenan sus datos personales y
+                cualquier información que se recabe a través de distintos medios
+                incluyendo nuestro sitio web, a efecto de garantizar la
+                privacidad de dicha información y el derecho a la
+                autodeterminación informativa de las personas. Asimismo, hace de
+                su conocimiento las finalidades por las que el Responsable
+                recaba y trata sus Datos Personales (según dicho término se
+                define más adelante).
+              </p>
+
+              <!-- Datos Recabados -->
+              <div
+                class="bg-primary/5 rounded-2xl p-6 border border-primary/10"
+              >
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Datos Personales Recabados
+                </h2>
+                <p class="text-justify">
+                  El Responsable recabará los siguientes datos personales: <strong
+                    >Nombre, Domicilio, teléfono de contacto</strong
+                  > (en lo sucesivo, los "Datos Personales"), necesarios para los
+                  siguientes fines: <strong
+                    >Almacenamiento y entrega de la mercancía</strong
+                  >.
+                </p>
+              </div>
+
+              <!-- Consentimiento -->
+              <div>
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Consentimiento para Datos Sensibles
+                </h2>
+                <p class="text-justify">
+                  De conformidad con la Ley, requerimos de su consentimiento
+                  expreso para el tratamiento de sus Datos Personales sensibles
+                  así como de carácter financiero y patrimonial, salvo por las
+                  excepciones que establece la Ley. Si usted manifiesta su
+                  consentimiento para el tratamiento de sus Datos Personales
+                  sensibles así como de carácter financiero y patrimonial, el
+                  Responsable se compromete a no tratar estos Datos Personales
+                  para finalidades distintas de las establecidas en este Aviso
+                  de Privacidad.
+                </p>
+              </div>
+
+              <!-- Derechos ARCO -->
+              <div
+                class="bg-foreground/5 rounded-2xl p-6 border border-foreground/10"
+              >
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Derechos ARCO
+                </h2>
+                <p class="text-justify mb-4">
+                  Usted tiene derecho de acceder a sus Datos Personales que
+                  poseemos y a los detalles de su tratamiento, así como a
+                  rectificarlos en caso de ser inexactos o incompletos, o bien,
+                  cancelarlos cuando considere que no se requieren para alguna
+                  de las finalidades señaladas en el presente Aviso de
+                  Privacidad, estén siendo utilizados para finalidades no
+                  consentidas o haya finalizado la relación contractual o de
+                  servicio, o bien, oponerse al tratamiento de los mismos para
+                  fines específicos (en lo sucesivo, los "Derechos ARCO").
+                </p>
+                <p class="text-justify">
+                  Para el ejercicio de los Derechos ARCO, usted deberá presentar
+                  la solicitud respectiva, a través de la siguiente información
+                  de contacto: <strong
+                    >Julio Alberto Mendoza Vázquez, teléfono: 3314175499</strong
+                  >.
+                </p>
+              </div>
+
+              <!-- Requisitos de Solicitud -->
+              <div>
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Requisitos para Ejercer Derechos ARCO
+                </h2>
+                <p class="text-justify">
+                  La solicitud que presente para el ejercicio de los Derechos
+                  ARCO deberá indicar su nombre y el domicilio o correo
+                  electrónico en el que se desea recibir toda la información
+                  relacionada con el trámite, además de estar acompañada del o
+                  los documentos con los que se acredite su identidad o la
+                  personalidad de su representante legal. Asimismo, le
+                  agradeceremos incluir una descripción clara y precisa de los
+                  datos respecto de los que se busca ejercer alguno de los
+                  Derechos ARCO y de cualquier otro elemento que nos permita
+                  identificar o localizar los Datos Personales en cuestión.
+                  Cuando se trate de "rectificación" de sus Datos Personales,
+                  deberá indicarnos también cuál es la modificación exacta que
+                  busca realizar y presentar la documentación que soporte la
+                  petición.
+                </p>
+              </div>
+
+              <!-- Plazos de Respuesta -->
+              <div
+                class="bg-primary/5 rounded-2xl p-6 border border-primary/10"
+              >
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Plazos de Respuesta
+                </h2>
+                <p class="text-justify">
+                  Una vez recibida su solicitud completa y debidamente
+                  integrada, el Responsable le comunicará la respuesta
+                  correspondiente en un plazo máximo de <strong
+                    >10 días hábiles</strong
+                  >. Si resultare procedente, dentro de los siguientes <strong
+                    >15 días hábiles</strong
+                  > podrá hacer efectivo el derecho solicitado. En caso de que el
+                  Responsable deba hacer entrega de documentación como resultado del
+                  derecho ejercido, lo hará a través de copias que le serán enviadas
+                  por correo electrónico o las pondrá a su disposición en el domicilio
+                  que al efecto le indique, dentro del plazo antes mencionado, para
+                  que usted pueda recogerlas directamente o a través de tercero facultado
+                  mediante carta poder.
+                </p>
+              </div>
+
+              <!-- Revocación del Consentimiento -->
+              <div>
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Revocación del Consentimiento
+                </h2>
+                <p class="text-justify">
+                  Usted puede en cualquier momento revocar el consentimiento que
+                  nos ha otorgado para impedir total o parcialmente el
+                  tratamiento de sus Datos Personales, sin embargo, es
+                  importante que tenga en cuenta que no en todos los casos
+                  podremos atender su solicitud o concluir el uso de forma
+                  inmediata, ya que es posible que por alguna obligación legal
+                  el Responsable requiera seguir tratando sus Datos Personales.
+                  Asimismo, usted deberá considerar que para ciertos fines, la
+                  revocación de su consentimiento implicará que no le podamos
+                  seguir prestando el servicio y/o atención solicitada, o la
+                  conclusión de su relación con el Responsable.
+                </p>
+              </div>
+
+              <!-- REPEP -->
+              <div
+                class="bg-foreground/5 rounded-2xl p-6 border border-foreground/10"
+              >
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Registro Público para Evitar Publicidad
+                </h2>
+                <p class="text-justify">
+                  Con el objeto de que usted pueda limitar el uso y divulgación
+                  de su información personal, puede inscribirse en el Registro
+                  Público para Evitar Publicidad, que está a cargo de la
+                  Procuraduría Federal del Consumidor (PROFECO), con la
+                  finalidad de que sus Datos Personales no sean utilizados para
+                  recibir publicidad o promociones, para mayor información sobre
+                  este registro, usted puede consultar el portal de Internet de
+                  la PROFECO.
+                </p>
+              </div>
+
+              <!-- Modificaciones -->
+              <div>
+                <h2
+                  class="text-2xl font-display font-semibold text-foreground mb-4"
+                >
+                  Modificaciones al Aviso de Privacidad
+                </h2>
+                <p class="text-justify mb-4">
+                  En cualquier momento el Responsable puede hacer modificaciones
+                  o actualizaciones al presente Aviso de Privacidad derivadas de
+                  nuevos requerimientos legales, de las políticas o prácticas de
+                  privacidad del Responsable o de sus necesidades derivadas de
+                  los productos o servicios que ofrece, o por cualquier otra
+                  causa.
+                </p>
+                <p class="text-justify">
+                  El Responsable hará de su conocimiento cualquier cambio o
+                  actualización al presente aviso a través de la página web <strong
+                    >www.paqueteriacb.com</strong
+                  >.
+                </p>
+              </div>
+
+              <!-- Firma Section -->
+              <div class="mt-12 pt-8 border-t border-foreground/10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div>
+                    <p class="font-semibold text-foreground mb-2">Nombre:</p>
+                    <div class="border-b-2 border-foreground/20 pb-1">
+                      ___________________
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-foreground mb-2">Firma:</p>
+                    <div class="border-b-2 border-foreground/20 pb-1">
+                      ___________________
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-foreground mb-2">Fecha:</p>
+                    <div class="border-b-2 border-foreground/20 pb-1">
+                      ___________________
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+  </div>
+</Layout>
